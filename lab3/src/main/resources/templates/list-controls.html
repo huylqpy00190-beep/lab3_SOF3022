@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List Controls</title>
+</head>
+<body>
+<h3>Fill to SelectBox</h3>
+<select>
+    <option th:each="s : ${list}"
+            th:value="${s.id}"
+            th:text="${s.fullname}">
+    </option>
+</select>
+
+<hr>
+
+<h3>Create Radio Button Group</h3>
+<div th:each="s, st : ${list}">
+    <label>
+        <input type="radio" name="staffGroup"
+               th:value="${s.id}"
+               th:checked="${st.count == 4}"> <span th:text="${s.fullname}"></span>
+    </label>
+</div>
+</body>
+</html>

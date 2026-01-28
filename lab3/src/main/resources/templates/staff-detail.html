@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Detail</title>
+    <style>
+        .staff-card { border: 1px solid #ccc; width: 300px; padding: 10px; }
+        .staff-card img { width: 100%; height: auto; }
+        hr { border: 0.5px solid #ddd; }
+    </style>
+</head>
+<body>
+<div class="staff-card" th:object="${staff}">
+    <img th:src="@{|/images/tảixuống.jpg|}" alt="Photo">
+    <hr>
+
+    <p>Email: <b th:text="*{id}"></b></p>
+
+    <p>Họ và tên: <b th:text="${#strings.capitalizeWords(staff.fullname)}"></b></p>
+
+    <p>Giới tính: <b th:text="*{gender} ? 'Nam' : 'Nữ'"></b></p>
+
+    <p>Ngày sinh: <b th:text="${#dates.format(staff.birthday, 'dd-MM-yyyy')}"></b></p>
+
+    <p th:switch="*{level}">
+        Cấp bậc:
+        <b th:case="0">Úy</b>
+        <b th:case="1">Tá</b>
+        <b th:case="2">Tướng</b>
+        <b th:case="*">Chưa có</b>
+    </p>
+
+    <p>Salary: $ <b th:text="${#numbers.formatDecimal(staff.salary, 0, 'COMMA', 2, 'POINT')}"></b></p>
+</div>
+</body>
+</html>
